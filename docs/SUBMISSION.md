@@ -1,7 +1,7 @@
 # Warroom — submission note
 
 **Live:** https://warroomhq.app.space
-**Repo:** github.com/mbaizhakyp/deepspace-task (app in `warroom/`; process docs in `docs/`)
+**Repo:** github.com/mbaizhakyp/warroom (app in `warroom/`; process docs in `docs/`)
 
 Sixty-second demo: sign in → take the built-in 30-second walkthrough (it has you create a room and shows every control with recorded demo clips) → IMPORT (browse your Google Docs, or paste messy notes) → watch cards land and the camera center on them → open a poll → Summarize. Two browser windows on the same room code is the full effect.
 

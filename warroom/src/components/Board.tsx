@@ -327,6 +327,30 @@ export default function Board({
   }
 
   // ── card CRUD ───────────────────────────────────────────────────────
+  const [loadingBrief, setLoadingBrief] = useState(false)
+  const [briefError, setBriefError] = useState(false)
+  async function loadBrief() {
+    if (!isFacilitator || loadingBrief || cards.length || polls.length) return
+    setLoadingBrief(true)
+    setBriefError(false)
+    const docs = [
+      ['Launch memo', 'Friday release · 500 pilot seats. Decide whether to open the full waitlist.'],
+      ['QA report', 'All desktop flows passed. Two mobile checkout failures need a retest.'],
+      ['Support plan', 'Two engineers are on call Friday. A staged launch keeps support staffed.'],
+    ]
+    try {
+      await Promise.all(docs.map(([title, body], i) => create({
+        title, body, x: 60 + i * 292, y: 110, origin: 'imported', tint: i, authorName: 'Sample brief',
+      })))
+      const rect = fieldRef.current?.getBoundingClientRect()
+      if (rect) setView(fitView(60, 110, 900, 310, rect.width, rect.height, 32))
+    } catch {
+      setBriefError(true)
+    } finally {
+      setLoadingBrief(false)
+    }
+  }
+
   async function addCard() {
     // land the new card in the middle of wherever this user is looking
     const rect = fieldRef.current?.getBoundingClientRect()
@@ -745,6 +769,11 @@ export default function Board({
             >
               IMPORT A DOCUMENT
             </button>
+            {isFacilitator && <button onClick={loadBrief} disabled={!ready || loadingBrief}
+              className="pointer-events-auto wire rounded-sm border border-chrome px-4 py-2 text-chrome hover:text-foreground">
+              {loadingBrief ? 'LOADING…' : 'LOAD SAMPLE BRIEF'}
+            </button>}
+            {briefError && <p role="alert">Could not load the brief. Check your connection.</p>}
           </div>
         )}
 
