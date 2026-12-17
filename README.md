@@ -4,7 +4,25 @@
 
 A realtime, multi-user decision room built on the **DeepSpace SDK** (Vite + React, Hono worker, Cloudflare Durable Objects). Import documents from Google Drive or paste, argue over them as live cards, decide with one-vote polls, freeze the room server-side, and leave with an AI-written dispatch of what was decided.
 
-**Live:** https://warroomhq.app.space — sign in and take the built-in 30-second walkthrough.
+[Open Warroom Lab](https://warroom-lab.app.space) · [30-second walkthrough](docs/portfolio/demo.mp4) · [Original app](https://warroomhq.app.space)
+
+### Try a launch decision
+
+Sign in to the portfolio edition, create a room and select **Load sample brief** on the empty board. The facilitator adds three editable documents covering release scope, QA and staffing. Invite a second participant, double-click different cards to update them, then vote on the pilot and freeze the room. Each room gets its own copy.
+
+![The synchronized boards after two participants edit different cards](docs/portfolio/cover.png)
+
+### How quickly did a change appear?
+
+A local Chromium run with two authenticated contexts and a local development worker measured **17 ms median and 17 ms p95** across 30 sequential title updates after three warm-ups. Range 11–22 ms. This measures the interval from issuing a Playwright command in the first session until the second session's DOM shows the title. Animation-frame polling limits resolution. This measurement includes automation overhead and excludes public internet latency.
+
+Run `npx deepspace test run e2e --grep "portfolio briefing"` in `warroom/` with two SDK test accounts. The [test](warroom/tests/brief.spec.ts) prints samples in milliseconds. The [freeze test](warroom/tests/warroom.spec.ts) separately exercises server rejection.
+
+<details><summary>Recorded samples in milliseconds</summary>
+
+`11,22,17,17,17,17,16,17,16,16,17,17,17,17,17,16,16,17,16,17,17,17,17,17,17,16,17,17,17,17`
+
+</details>
 
 ![The board: batch-tinted imported cards, an all-voted poll, the wire log](docs/screenshots/hero.png)
 

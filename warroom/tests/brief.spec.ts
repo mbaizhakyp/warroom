@@ -1,9 +1,4 @@
-/**
- * Warroom two-user spec — the core path: create → join → live sync → poll →
- * freeze. The freeze assertions are the important ones: the frozen user's
- * client pushes a REAL mutation through its live socket (dev test hook) and
- * the server must reject it — button-disabling alone would fail this spec.
- */
+// Two authenticated participants edit the sample brief, vote and measure propagation.
 import { test, expect, loadAllTestAccounts } from 'deepspace/testing'
 
 const usableTestAccounts = loadAllTestAccounts().length
